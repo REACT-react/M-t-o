@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+
 import useFetch from "../hooks/useFetch";
 
 import {
@@ -6,9 +8,12 @@ import {
   getSearchUrl,
 } from "../services/weatherApi";
 
+import { getWeatherInfo } from "../utils/weatherCodes";
+
 import WeatherCard from "../components/WeatherCard";
 import SearchBar from "../components/SearchBar";
 import CityCard from "../components/CityCard";
+import PopularCities from "../components/PopularCities";
 
 function Home() {
   const [search, setSearch] = useState("");
@@ -17,6 +22,9 @@ function Home() {
   const weatherUrl = getWeatherUrl(48.8566, 2.3522);
 
   const { data, loading, error } = useFetch(weatherUrl);
+
+  const current = data?.current;
+  const weather = getWeatherInfo(current?.weather_code);
 
   // Recherche de villes
   const searchUrl = search ? getSearchUrl(search) : null;
@@ -30,18 +38,38 @@ function Home() {
   const cities = searchData?.results || [];
 
   return (
-    <section>
-      <h1>Quelle météo dans votre ville ?</h1>
+    <section className="home-page">
 
-      <p>
-        Consultez les prévisions météo partout dans le monde.
-      </p>
+      {/* Presentation et recherche */}
+      <section className="home-banner">
+        <span className="banner-label">
+          VOTRE MÉTÉO AU QUOTIDIEN
+        </span>
 
-      <SearchBar onSearch={setSearch} />
+        <h1>Le monde à portée de météo.</h1>
 
+        <p>
+          Explorez les conditions et les prévisions
+          météorologiques de vos villes préférées.
+        </p>
+
+        <SearchBar onSearch={setSearch} />
+      </section>
+
+      {/* Resultats de recherche */}
       {search && (
         <section className="search-results">
-          <h2>Résultats pour « {search} »</h2>
+          <div className="results-header">
+            <h2>Résultats pour « {search} »</h2>
+
+            <button
+              type="button"
+              className="clear-search"
+              onClick={() => setSearch("")}
+            >
+              ✕ Fermer les résultats
+            </button>
+          </div>
 
           {searchLoading && (
             <p>Recherche en cours...</p>
@@ -70,10 +98,13 @@ function Home() {
         </section>
       )}
 
+      {/* Meteo actuelle de Paris */}
       <section className="current-weather">
         <h2>📍 Météo actuelle à Paris</h2>
 
-        {loading && <p>Chargement de la météo...</p>}
+        {loading && (
+          <p>Chargement de la météo...</p>
+        )}
 
         {error && (
           <p className="error-message">
@@ -81,42 +112,64 @@ function Home() {
           </p>
         )}
 
-        {!loading && !error && data?.current && (
-          <div className="weather-grid">
-            <WeatherCard
-              title="Température"
-              value={data.current.temperature_2m}
-              unit="°C"
-              icon="🌡️"
-            />
+        {!loading && !error && current && (
+          <>
+            <div className="home-weather-summary">
+              <div className="home-weather-main">
+                <span className="home-weather-icon">
+                  {weather.icon}
+                </span>
 
-            <WeatherCard
-              title="Humidité"
-              value={data.current.relative_humidity_2m}
-              unit="%"
-              icon="💧"
-            />
+                <div>
+                  <h2>
+                    {current.temperature_2m ?? "—"}°C
+                  </h2>
 
-            <WeatherCard
-              title="Ressenti"
-              value={data.current.apparent_temperature}
-              unit="°C"
-              icon="🧣"
-            />
+                  <p>{weather.label}</p>
+                </div>
+              </div>
 
-            <WeatherCard
-              title="Vent"
-              value={data.current.wind_speed_10m}
-              unit=" km/h"
-              icon="💨"
-            />
-          </div>
+              <Link
+                to="/ville/Paris/48.8566/2.3522"
+                className="forecast-link"
+              >
+                Prévisions sur 7 jours →
+              </Link>
+            </div>
+
+            <div className="weather-grid">
+              <WeatherCard
+                title="Ressenti"
+                value={current.apparent_temperature}
+                unit="°C"
+                icon="🧣"
+              />
+
+              <WeatherCard
+                title="Humidité"
+                value={current.relative_humidity_2m}
+                unit="%"
+                icon="💧"
+              />
+
+              <WeatherCard
+                title="Vent"
+                value={current.wind_speed_10m}
+                unit=" km/h"
+                icon="💨"
+              />
+            </div>
+          </>
         )}
 
         <p className="weather-source">
           Données météorologiques fournies par Open-Meteo.
         </p>
       </section>
+
+      {/* Villes populaires */}
+      <PopularCities />
+
     </section>
   );
 }
