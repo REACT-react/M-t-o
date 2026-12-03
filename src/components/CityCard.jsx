@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-function CityCard({ city }) {
+function CityCard({ city, onRemove }) {
   const cityUrl = `/ville/${encodeURIComponent(city.name)}/${city.latitude}/${city.longitude}`;
 
   return (
@@ -10,17 +10,32 @@ function CityCard({ city }) {
 
         <div>
           <h3>{city.name}</h3>
+
           <p>
             {[city.admin1, city.country]
               .filter(Boolean)
-              .join(", ")}
+              .join(", ") ||
+              `${Number(city.latitude).toFixed(2)}, ${Number(city.longitude).toFixed(2)}`}
           </p>
         </div>
       </div>
 
-      <Link to={cityUrl} className="city-link">
-        Voir la météo →
-      </Link>
+      <div className="city-actions">
+        <Link to={cityUrl} className="city-link">
+          Voir la météo →
+        </Link>
+
+        {onRemove && (
+          <button
+            type="button"
+            className="remove-button"
+            onClick={() => onRemove(city)}
+            aria-label={`Supprimer ${city.name} des favoris`}
+          >
+            🗑️ Supprimer
+          </button>
+        )}
+      </div>
     </article>
   );
 }

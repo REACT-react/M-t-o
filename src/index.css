@@ -403,3 +403,115 @@ p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Gestion des favoris */
+
+.city-details-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.favorite-button {
+  background-color: #1e293b;
+  color: #facc15;
+  border: 1px solid #facc15;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.favorite-button:hover,
+.favorite-button.is-favorite {
+  background-color: #facc15;
+  color: #422006;
+}
+
+.favorite-button.is-favorite:hover {
+  background-color: #eab308;
+}
+
+.favorite-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  margin-left: 7px;
+  border-radius: 20px;
+  background-color: #facc15;
+  color: #422006;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.favorites-count {
+  margin: 25px 0;
+  color: #38bdf8;
+}
+
+.city-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.remove-button {
+  background-color: transparent;
+  border: 1px solid #f87171;
+  border-radius: 8px;
+  color: #f87171;
+  padding: 10px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.remove-button:hover {
+  background-color: rgba(248, 113, 113, 0.15);
+}
+
+.empty-favorites {
+  padding: 50px 25px;
+  text-align: center;
+  background-color: #1e293b;
+  border: 1px dashed #475569;
+  border-radius: 16px;
+  margin-top: 30px;
+}
+
+.empty-icon {
+  font-size: 55px;
+}
+
+.primary-link {
+  display: inline-block;
+  background-color: #2563eb;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 10px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.primary-link:hover {
+  background-color: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+  .city-details-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .favorite-button {
+    width: 100%;
+  }
+}

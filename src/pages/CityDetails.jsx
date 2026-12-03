@@ -6,6 +6,7 @@ import { getWeatherInfo } from "../utils/weatherCodes";
 
 import WeatherCard from "../components/WeatherCard";
 import ForecastCard from "../components/ForecastCard";
+import FavoriteButton from "../components/FavoriteButton";
 
 function CityDetails() {
   const { name, latitude, longitude } = useParams();
@@ -13,6 +14,14 @@ function CityDetails() {
   const lat = Number(latitude);
   const lon = Number(longitude);
 
+  // Informations de la ville pour les favoris
+  const city = {
+    name,
+    latitude: lat,
+    longitude: lon,
+  };
+
+  // Verification des coordonnees
   const validCoordinates =
     Number.isFinite(lat) &&
     Number.isFinite(lon) &&
@@ -21,6 +30,7 @@ function CityDetails() {
     lon >= -180 &&
     lon <= 180;
 
+  // Construction de l'URL de l'API
   const url = validCoordinates
     ? getWeatherUrl(lat, lon, true)
     : null;
@@ -38,24 +48,35 @@ function CityDetails() {
         ← Retour à l'accueil
       </Link>
 
-      <h1>📍 Météo à {name}</h1>
+      {/* Titre et bouton favoris */}
+      <div className="city-details-header">
+        <h1>📍 Météo à {name}</h1>
 
+        {validCoordinates && !loading && !error && current && (
+          <FavoriteButton city={city} />
+        )}
+      </div>
+
+      {/* Coordonnees invalides */}
       {!validCoordinates && (
         <p className="error-message">
           Les coordonnées de cette ville sont invalides.
         </p>
       )}
 
+      {/* Chargement */}
       {validCoordinates && loading && (
         <p>Chargement des données météorologiques...</p>
       )}
 
+      {/* Gestion des erreurs */}
       {error && (
         <p className="error-message">
           Impossible de récupérer la météo : {error}
         </p>
       )}
 
+      {/* Affichage de la meteo */}
       {validCoordinates && !loading && !error && current && (
         <>
           <div className="weather-hero">
@@ -76,6 +97,7 @@ function CityDetails() {
             </div>
           </div>
 
+          {/* Cartes meteo */}
           <div className="weather-grid">
             <WeatherCard
               title="Ressenti"
@@ -99,6 +121,7 @@ function CityDetails() {
             />
           </div>
 
+          {/* Previsions sur 7 jours */}
           {daily && (
             <section className="forecast-section">
               <h2>Prévisions sur 7 jours</h2>
