@@ -91,3 +91,59 @@ p {
     font-size: 28px;
   }
 }
+
+/* Meteo actuelle */
+
+.current-weather {
+  margin-top: 40px;
+}
+
+.current-weather > h2 {
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(200px, 1fr)
+  );
+  gap: 20px;
+}
+
+.weather-card {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.weather-card:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+}
+
+.weather-icon {
+  font-size: 36px;
+}
+
+.weather-card p {
+  margin: 15px 0 10px;
+}
+
+.weather-card h2 {
+  margin: 0;
+  font-size: 32px;
+  color: #f8fafc;
+}
+
+.error-message {
+  color: #f87171;
+}
+
+.weather-source {
+  font-size: 13px;
+  margin-top: 20px;
+}
