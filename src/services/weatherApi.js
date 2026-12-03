@@ -16,3 +16,14 @@ export function getWeatherUrl(latitude, longitude) {
 
   return `${BASE_URL}?${params.toString()}`;
 }
+
+export function getSearchUrl(cityName) {
+  const params = new URLSearchParams({
+    name: cityName,
+    count: 10,
+    language: "fr",
+    format: "json",
+  });
+
+  return `https://geocoding-api.open-meteo.com/v1/search?${params.toString()}`;
+}

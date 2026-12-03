@@ -147,3 +147,119 @@ p {
   font-size: 13px;
   margin-top: 20px;
 }
+
+/* Recherche de villes */
+
+.search-form {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 20px;
+  border: 1px solid #475569;
+  border-radius: 12px;
+  background-color: #1e293b;
+  color: #f8fafc;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-form input:focus {
+  border-color: #38bdf8;
+}
+
+.search-form input::placeholder {
+  color: #94a3b8;
+}
+
+.search-form button {
+  padding: 16px 24px;
+  border: none;
+  border-radius: 12px;
+  background-color: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.search-form button:hover {
+  background-color: #1d4ed8;
+}
+
+.search-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.search-results {
+  margin-top: 30px;
+}
+
+.city-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.city-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 18px 22px;
+  transition: border-color 0.2s;
+}
+
+.city-card:hover {
+  border-color: #38bdf8;
+}
+
+.city-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.city-icon {
+  font-size: 26px;
+}
+
+.city-info h3 {
+  margin: 0 0 5px;
+}
+
+.city-info p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.city-link {
+  color: #38bdf8;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.city-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .search-form {
+    flex-direction: column;
+  }
+
+  .city-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
