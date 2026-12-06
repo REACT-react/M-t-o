@@ -860,3 +860,187 @@ input:focus-visible {
     padding: 20px;
   }
 }
+/* Page A propos */
+
+.about-banner {
+  padding: 45px;
+  border-radius: 24px;
+  border: 1px solid #334155;
+  background: linear-gradient(
+    135deg,
+    #1e293b,
+    #1e3a5f,
+    #164e63
+  );
+}
+
+.about-banner h1 {
+  font-size: 46px;
+  margin: 20px 0;
+}
+
+.about-banner p {
+  color: #cbd5e1;
+  max-width: 800px;
+  font-size: 17px;
+}
+
+.about-section {
+  margin-top: 40px;
+}
+
+.about-section > h2 {
+  margin-bottom: 20px;
+}
+
+/* Fonctionnalites */
+
+.about-features-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(230px, 1fr)
+  );
+  gap: 20px;
+}
+
+.about-feature-card {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 25px;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+.about-feature-card:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+}
+
+.about-feature-icon {
+  font-size: 40px;
+}
+
+.about-feature-card h3 {
+  margin: 18px 0 10px;
+}
+
+.about-feature-card p {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+/* Technologies */
+
+.technology-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.technology-tag {
+  padding: 10px 18px;
+  background-color: #1e293b;
+  color: #7dd3fc;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* API Open-Meteo */
+
+.about-api-card {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 30px;
+}
+
+.about-api-card h3 {
+  font-size: 24px;
+  margin: 15px 0;
+}
+
+/* Equipe */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    2,
+    minmax(0, 1fr)
+  );
+  gap: 20px;
+}
+
+.team-card {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 30px;
+  text-align: center;
+}
+
+.team-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background-color: #1e3a5f;
+  font-size: 40px;
+}
+
+.team-card h3 {
+  margin: 10px 0;
+}
+
+.team-card p {
+  margin: 5px 0;
+}
+
+/* GitHub */
+
+.about-github {
+  margin-top: 40px;
+  padding: 30px;
+  text-align: center;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+}
+
+.about-github h2 {
+  margin-top: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .about-banner {
+    padding: 25px;
+  }
+
+  .about-banner h1 {
+    font-size: 32px;
+  }
+
+  .about-banner p {
+    font-size: 15px;
+  }
+
+  .about-features-grid,
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-api-card,
+  .about-github {
+    padding: 20px;
+  }
+}
