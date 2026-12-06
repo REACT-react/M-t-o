@@ -1044,3 +1044,133 @@ input:focus-visible {
     padding: 20px;
   }
 }
+/* Page 404 */
+
+.not-found-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+}
+
+.not-found-content {
+  max-width: 650px;
+  padding: 40px 20px;
+}
+
+.not-found-icon {
+  font-size: 100px;
+  animation: cloud-float 4s ease-in-out infinite;
+}
+
+.not-found-code {
+  display: block;
+  font-size: 120px;
+  font-weight: bold;
+  line-height: 1.1;
+  color: #38bdf8;
+  letter-spacing: 8px;
+}
+
+.not-found-content h1 {
+  font-size: 36px;
+  margin: 20px 0;
+}
+
+.not-found-content p {
+  color: #94a3b8;
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.not-found-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.not-found-home,
+.not-found-favorites {
+  display: inline-block;
+  padding: 15px 24px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+.not-found-home {
+  background-color: #2563eb;
+  color: white;
+}
+
+.not-found-home:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-3px);
+}
+
+.not-found-favorites {
+  background-color: #1e293b;
+  border: 1px solid #475569;
+  color: #f8fafc;
+}
+
+.not-found-favorites:hover {
+  background-color: #334155;
+  transform: translateY(-3px);
+}
+
+/* Animation du nuage */
+
+@keyframes cloud-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 600px) {
+  .not-found-code {
+    font-size: 85px;
+  }
+
+  .not-found-icon {
+    font-size: 75px;
+  }
+
+  .not-found-content h1 {
+    font-size: 28px;
+  }
+
+  .not-found-actions {
+    flex-direction: column;
+  }
+}
+
+/* Accessibilite */
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-icon {
+    animation: none;
+  }
+
+  .not-found-home,
+  .not-found-favorites {
+    transition: none;
+  }
+
+  .not-found-home:hover,
+  .not-found-favorites:hover {
+    transform: none;
+  }
+}
